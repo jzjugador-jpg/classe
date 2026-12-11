@@ -1,0 +1,529 @@
+<!--META
+titulo: Unidad 6 · Clase 2 · Laboratorio: practicar y medir qué le funciona
+tema: cuesta / cuestan, números y precios, hay, voy al / a la… para…, acabar de, tareas de casa (yo / él), preguntas
+nivel: A1
+edad: 15-17
+duracion: 50
+personaje: ninguno
+serie: Examen de unidad del colegio · unidad 6 (clase 2)
+mecanicas: menú de actividades con datos en vivo, diagnóstico y prueba final, tienda online, chat, contrarreloj, ¿bien o mal?, semana de tareas, niveles adaptativos, selección de ítems según puntos débiles, valoración «me gustó / me ayudó» por actividad, panel de datos con gráficas y exportación en cualquier momento
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 6 · Laboratorio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F5F9;--ink:#14161F;--soft:#646A7D;--line:#E2E5EE;--card:#fff;
+  --a1:#5B5BD6;--a1s:#EEEEFD;--ok:#2E9E62;--oks:#E4F6EC;--no:#E5484D;--nos:#FDECEC;--am:#F2A01C;--ams:#FFF4DF;--bl:#0A84E0;--bls:#E3F1FC;--pk:#D6409F;--pks:#FBE8F4}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:clamp(16px,1.4vw,19px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3,.f{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;font-size:.8em;background:#fff;color:var(--ink);font-family:inherit}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:9px 16px;font-weight:600;font-size:15px}
+.btn:hover{border-color:#C9CDDA}
+.btn.pr{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.no{background:#fff;color:var(--no);border-color:#F3C2C4}
+.btn.lg{font-size:17px;padding:11px 20px}
+
+/* barra */
+.top{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:10px 20px;background:var(--ink);color:#fff;flex-wrap:wrap}
+.top .t{font-family:'Bricolage Grotesque';font-weight:700;font-size:18px}
+.top .t span{color:#A5A6F6}
+.top .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top .btn{background:#262938;color:#fff;border-color:#363A4D}
+.top .btn.data{background:var(--am);color:var(--ink);border-color:var(--am)}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px}
+.live{display:flex;gap:10px;font-size:13px;color:#C8CAD6}
+.live b{color:#fff}
+
+main{flex:1;overflow:auto}
+.view{display:none;max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,34px) clamp(14px,3vw,36px) 60px}
+.view.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kick{font-family:'Bricolage Grotesque';font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+h1{font-size:clamp(28px,3.8vw,48px);line-height:1.05;margin:4px 0 12px;font-weight:800}
+.lead{color:var(--soft);max-width:860px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.okc{color:var(--ok);font-weight:700}.noc{color:var(--no);font-weight:700}
+
+/* menú */
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}
+.tile{position:relative;text-align:left;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;display:grid;grid-template-columns:1fr 64px;gap:8px;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,22,31,.08)}
+.tile .ic{font-size:30px}
+.tile h3{margin:4px 0 2px;font-size:20px}
+.tile p{margin:0;color:var(--soft);font-size:14px}
+.tile .meta{grid-column:1/-1;display:flex;gap:10px;font-size:12px;color:var(--soft);border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+.tile .rec{position:absolute;top:-10px;right:14px;background:var(--am);color:var(--ink);font-family:'Bricolage Grotesque';font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;display:none}
+.tile.recd{border-color:var(--am);box-shadow:0 0 0 3px var(--ams)}.tile.recd .rec{display:block}
+.tile.diag{background:linear-gradient(135deg,#1C1E2B,#2F3250);color:#fff;border:none}.tile.diag p,.tile.diag .meta{color:#C8CAD6}
+.ring{width:64px;height:64px}
+
+/* tarjeta de ejercicio */
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.pill.lv{background:var(--a1s);border-color:#D6D6FA;color:var(--a1)}
+.pill.ar{background:var(--ams);border-color:#F6DFB4;color:#8A5600}
+.ex{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;min-height:270px}
+@media(max-width:780px){.ex{grid-template-columns:1fr}}
+.vis{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px}
+.ems{font-size:clamp(40px,4.4vw,62px);line-height:1;display:flex;gap:2px;flex-wrap:nowrap;justify-content:center}
+.ems span{animation:drop .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{transform:translateY(-40px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.ptag{display:inline-flex;align-items:center;gap:5px;background:var(--am);color:var(--ink);font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(20px,2.2vw,28px);padding:3px 14px 3px 10px;border-radius:8px 18px 18px 8px;transform:rotate(-4deg);box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.ptag:before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.prompt{font-family:'Bricolage Grotesque';font-weight:700;font-size:clamp(23px,2.8vw,36px);line-height:1.15;margin:4px 0 10px}
+.sub{color:var(--soft);margin-bottom:8px}
+.model{font-size:clamp(20px,2.2vw,27px);color:var(--a1);font-weight:700;min-height:1.4em;visibility:hidden}
+.model.on{visibility:visible;animation:in .2s}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.opts{display:grid;gap:10px;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 16px;font-size:clamp(18px,2vw,24px);text-align:left;font-weight:600}
+.opt:hover{border-color:#C9CDDA}.opt.r{border-color:var(--ok);background:var(--oks);color:#1D6E43}.opt.w{border-color:var(--no);background:var(--nos);color:var(--no)}
+.opt kbd{margin-right:8px}
+.fbk{min-height:1.5em;margin-top:8px;font-weight:600}
+.wr input{width:100%;font-size:clamp(18px,2vw,24px);padding:11px 14px;border:1px solid var(--line);border-radius:12px;font-family:inherit}
+
+/* tienda */
+.store{display:grid;grid-template-columns:1fr 300px;gap:16px}
+@media(max-width:900px){.store{grid-template-columns:1fr}}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;position:relative}
+.prod .e{font-size:40px;line-height:1.2}.prod .n{font-size:13px;color:var(--soft)}
+.prod .ptag{font-size:16px;margin-top:4px}
+.prod.hl{border-color:var(--a1);box-shadow:0 0 0 3px var(--a1s)}
+.cart{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.cart h3{margin:0 0 8px;font-size:18px}
+.cart .ln{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.cart .tot{font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;margin-top:8px}
+
+/* chat */
+.phone{max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(20,22,31,.08)}
+.phone .hd{display:flex;gap:10px;align-items:center;padding:12px 16px;background:#F7F7FB;border-bottom:1px solid var(--line)}
+.phone .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#F2A01C,#D6409F);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.msgs{height:340px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#FBFBFD}
+.bub{max-width:80%;padding:9px 13px;border-radius:18px;font-size:16px;animation:in .25s}
+.bub.them{background:#ECEDF3;align-self:flex-start;border-bottom-left-radius:6px}
+.bub.me{background:var(--a1);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.bub.fix{background:var(--ams);color:#6B4300;align-self:flex-end;font-size:14px}
+.bub .e{font-size:28px}
+.typing{align-self:flex-start;color:var(--soft);font-size:14px}
+.compose{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.compose input{flex:1;font-size:17px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font-family:inherit}
+
+/* contrarreloj */
+.timerbar{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 12px}.timerbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--am),var(--no));width:100%;transition:width .2s linear}
+.big-n{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(40px,5vw,64px)}
+
+/* semana */
+.week{width:100%;border-collapse:separate;border-spacing:6px;margin-bottom:12px}
+.week th{font-family:'Bricolage Grotesque';font-size:14px;color:var(--soft);font-weight:700}
+.week td{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:26px;padding:6px;transition:all .2s}
+.week td.who{font-size:15px;font-weight:700;text-align:left;background:transparent;border:none}
+.week td.hl{border-color:var(--a1);background:var(--a1s);transform:scale(1.08)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-bottom:10px}
+
+/* valoración */
+.modal{position:fixed;inset:0;background:rgba(20,22,31,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.sheet{background:#fff;border-radius:24px;padding:22px 24px;max-width:560px;width:100%;animation:in .25s}
+.scale{display:flex;gap:8px;margin:6px 0 14px}
+.scale button{flex:1;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 0;font-size:26px}
+.scale button.on{background:var(--a1s);border-color:var(--a1)}
+.scale small{display:block;font-size:11px;color:var(--soft)}
+
+/* panel de datos */
+.dash{position:fixed;inset:0;background:var(--bg);z-index:40;overflow:auto;display:none}
+.dash.on{display:block;animation:in .25s}
+.dash .in{max-width:1180px;margin:0 auto;padding:22px clamp(14px,3vw,36px) 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpi .v{font-family:'Bricolage Grotesque';font-weight:800;font-size:32px;line-height:1.1}.kpi .l{font-size:12px;color:var(--soft);letter-spacing:.06em;text-transform:uppercase}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;margin-top:14px}
+@media(max-width:520px){.g2{grid-template-columns:1fr}}
+.chart svg{width:100%;height:auto}
+table.acts{width:100%;border-collapse:collapse;font-size:14px}
+table.acts th,table.acts td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+table.acts th{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.concl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px}
+.concl .card h3{margin:0 0 6px;font-size:17px}.concl ul{margin:0;padding-left:1.1em;font-size:15px}
+.concl .c1{border-top:5px solid var(--ok)}.concl .c2{border-top:5px solid var(--no)}.concl .c3{border-top:5px solid var(--a1)}.concl .c4{border-top:5px solid var(--pk)}
+#report{width:100%;min-height:160px;font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;z-index:60;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header class="top">
+  <div class="t">Unidad 6 · <span>Laboratorio</span></div>
+  <div class="live" id="live"></div>
+  <div class="r"><span class="clock" id="clock">00:00</span><button class="btn" id="clockBtn">Pausa</button><button class="btn" id="homeBtn">☰ Menú <kbd>Esc</kbd></button><button class="btn data" id="dataBtn">📊 Datos</button></div>
+</header>
+<main id="main">
+
+<!-- MENÚ -->
+<section class="view on" id="v-menu">
+  <div class="kick">Clase 2 · cuesta / cuestan · hay · voy… para… · acabar de · tareas de casa</div>
+  <h1>Elige una actividad. Todo lo que hagas se mide.</h1>
+  <div class="card row" style="padding:10px 16px">
+    <label class="f" for="sName">Alumno</label><input id="sName" style="font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:170px">
+    <span style="color:var(--soft);font-size:14px">Empieza por el diagnóstico y termina con la prueba final. En medio, el orden que quieras: la tarjeta <b style="color:#8A5600">Recomendada</b> se elige según sus puntos débiles.</span>
+  </div>
+  <div class="menu" id="menu"></div>
+</section>
+
+<section class="view" id="v-act">
+  <div class="row" style="justify-content:space-between"><div><div class="kick" id="aKick"></div><h1 id="aTitle"></h1></div></div>
+  <p class="lead" id="aLead"></p>
+  <div id="aBody"></div>
+</section>
+</main>
+
+<div class="modal" id="rate"><div class="sheet">
+  <div class="kick" id="rateAct"></div>
+  <h2 class="f" style="margin:4px 0 12px">Dos toques y seguimos</h2>
+  <div class="f">¿Te gustó esta actividad?</div>
+  <div class="scale" id="rG"></div>
+  <div class="f">¿Te ayudó a aprender?</div>
+  <div class="scale" id="rA"></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="rSkip">Saltar</button><button class="btn pr" id="rOk">Guardar</button></div>
+</div></div>
+
+<div class="dash" id="dash"><div class="in">
+  <div class="row" style="justify-content:space-between"><div><div class="kick">Panel de datos · en vivo</div><h1 style="margin-bottom:6px">¿Qué le está funcionando?</h1></div>
+    <div class="row"><button class="btn pr lg" id="dCopy">Copiar informe</button><button class="btn lg" id="dDl">Descargar .txt</button><button class="btn lg" id="dStu">Resumen del alumno</button><button class="btn lg" id="dClose">Cerrar <kbd>Esc</kbd></button></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="concl" id="concl"></div>
+  <div class="g2">
+    <div class="card chart"><div class="kick">Por área: diagnóstico → en clase → prueba final</div><div id="chArea"></div></div>
+    <div class="card chart"><div class="kick">Cómo fue la clase (acierto acumulado, ítem a ítem)</div><div id="chLine"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="kick">Por actividad</div><table class="acts" id="tActs"></table></div>
+  <div class="card" style="margin-top:14px"><div class="kick">Notas de la profe (van al informe)</div><textarea id="tNotes" rows="2" style="width:100%;font-family:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:6px"></textarea>
+    <textarea id="report" readonly></textarea></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= utilidades ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const strip=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const norm=t=>strip(String(t).toLowerCase()).replace(/[¿?¡!.,;:…]/g,' ').replace(/\s+/g,' ').trim();
+const now=()=>performance.now();
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y);return s[Math.floor(s.length/2)];};
+const sec=ms=>ms==null?'—':(ms/1000).toFixed(1)+' s';
+const pct=(o,n)=>n?Math.round(o/n*100):null;
+const isTyping=()=>['INPUT','TEXTAREA'].includes(document.activeElement.tagName);
+let esVoice=null;function pickVoice(){const v=speechSynthesis.getVoices();esVoice=v.find(x=>/es[-_](MX|US|419)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null;}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function say(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=esVoice?esVoice.lang:'es-MX';if(esVoice)u.voice=esVoice;u.rate=.95;speechSynthesis.speak(u);}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1200);}
+
+/* números en español (0-100) */
+const U=['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'],T10=['diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve'],VT={2:'veintidós',3:'veintitrés',6:'veintiséis'},D=['','','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+function num(n){if(n===100)return'cien';if(n<10)return U[n];if(n<20)return T10[n-10];const d=Math.floor(n/10),u=n%10;if(d===2)return u?(VT[u]||'veinti'+U[u]):'veinte';return D[d]+(u?' y '+U[u]:'');}
+const dol=n=>{let w=num(n);if(n%10===1&&n!==11)w=w.replace(/uno$/,'ún').replace(/ y ún$/,' y un');if(n===1)return'un dólar';return w+' dólares';};
+
+/* ================= contenido ================= */
+const GOODS=[['👕','la camiseta',0,20],['👟','los tenis',1,35],['👖','los jeans',1,28],['🧥','el suéter',0,15],['🎒','la mochila',0,24],['📚','los libros',1,12],['☕','el café',0,3],['🎟️','las entradas',1,18],
+  ['🍕','la pizza',0,9],['🌮','los tacos',1,6],['🧢','la gorra',0,11],['👞','los zapatos',1,40],['⚽','la pelota',0,16],['🎧','los audífonos',1,45],['🍦','el helado',0,4],['🎮','el videojuego',0,60]];
+const gname=g=>g[1].replace(/^(el|la|los|las) /,'');
+const PL=[['🏪','la tienda','comprar ropa','to buy clothes'],['🛒','el supermercado','comprar comida','to buy food'],['🎬','el cine','ver una película','to watch a movie'],['🏬','el centro comercial','ir de compras','to go shopping'],
+  ['📚','la biblioteca','estudiar','to study'],['🏦','el banco','sacar dinero','to take out money'],['🌳','el parque','correr','to run'],['📖','la librería','comprar libros','to buy books'],
+  ['🥕','el mercado','comprar frutas','to buy fruit'],['🏟️','el estadio','ver el fútbol','to watch soccer'],['🖼️','el museo','ver arte','to see art'],['☕','el café','conversar con mis amigos','to chat with friends'],
+  ['💊','la farmacia','comprar medicina','to buy medicine'],['🏋️','el gimnasio','hacer ejercicio','to work out'],['🏊','la piscina','nadar','to swim'],['🍽️','el restaurante','comer','to eat']];
+const al=l=>l.startsWith('el ')?'al '+l.slice(3):'a '+l;
+const unA=l=>(l.startsWith('la ')?'una ':'un ')+l.slice(3);
+const CH=[['🍽️','lavar los platos','lavo','lava','washes the dishes'],['🗑️','sacar la basura','saco','saca','takes out the trash'],['👕','doblar la ropa','doblo','dobla','folds the clothes'],['🧽','limpiar la cocina','limpio','limpia','cleans the kitchen'],
+  ['🍴','poner la mesa','pongo','pone','sets the table'],['🍳','cocinar','cocino','cocina','cooks'],['🧺','lavar la ropa','lavo','lava','does the laundry'],['🛏️','ordenar el cuarto','ordeno','ordena','tidies the room'],['🥕','cortar las verduras','corto','corta','cuts the vegetables']];
+const chObj=c=>c[1].split(' ').slice(1).join(' ');
+const ACAB=[['🎬','ver una película','watched a movie'],['🏃','correr','ran'],['🛒','comprar comida','bought food'],['🍽️','comer','ate'],['📚','estudiar','studied'],['🏊','nadar','swam'],['🗑️','sacar la basura','took out the trash'],['🍽️','lavar los platos','washed the dishes']];
+const WHO3=[['mi hermana','Mi hermana'],['mi papá','Mi papá'],['mi mamá','Mi mamá'],['mi amigo','Mi amigo']];
+
+const AREAS={C:'Cuesta / cuestan',N:'Números y precios',H:'Hay / no hay',R:'Voy al / a la… para…',K:'Acabar de + verbo',T:'Tareas de casa (yo / él)',B:'Hacer preguntas'};
+
+/* ================= registro ================= */
+const LOG=[];const ACTS={};const RATE={};let curAct=null;
+function areaScore(a){const e=LOG.filter(x=>x.area===a&&x.act!=='pre'&&x.act!=='post');const o=e.filter(x=>x.ok).length;return (o+1)/(e.length+2);}
+function weakArea(allowed){return allowed.map(a=>[a,areaScore(a)]).sort((x,y)=>x[1]-y[1])[0][0];}
+function pickArea(allowed){const w=allowed.map(a=>.25+(1-areaScore(a)));let r=Math.random()*w.reduce((s,x)=>s+x,0);for(let i=0;i<allowed.length;i++){r-=w[i];if(r<=0)return allowed[i];}return allowed[0];}
+function log(o){LOG.push({act:curAct,t:secs,...o});updLive();}
+function updLive(){const e=LOG.filter(x=>x.act!=='pre'&&x.act!=='post');$('#live').innerHTML=`<span><b>${LOG.length}</b> respuestas</span><span><b>${pct(LOG.filter(x=>x.ok).length,LOG.length)??'—'}%</b> acierto</span>${curAct&&ACTS[curAct]?`<span>${ACTS[curAct].name}: <b>${pct(LOG.filter(x=>x.act===curAct&&x.ok).length,LOG.filter(x=>x.act===curAct).length)??'—'}%</b></span>`:''}`;}
+
+/* ================= generadores de ítems (por área y nivel) ================= */
+const objHTML=(e,n,p,label)=>`<div class="ems">${Array.from({length:n},(_,i)=>`<span style="animation-delay:${i*.1}s">${e}</span>`).join('')}</div>${p!=null?`<span class="ptag">$${p}</span>`:''}${label?`<div class="sub">${label}</div>`:''}`;
+const GEN={
+  C(l){const g=pick(GOODS);const m=`${cap(g[1])} ${g[2]?'cuestan':'cuesta'} ${dol(g[3])}.`;const w=`${cap(g[1])} ${g[2]?'cuesta':'cuestan'} ${dol(g[3])}.`;
+    return{area:'C',vis:objHTML(g[0],g[2]?3:1,g[3],l<3?gname(g):''),q:l<3?`¿Cuánto ${g[2]?'cuestan':'cuesta'} ${g[1]}?`:'¿Cuánto cuesta? Frase completa.',model:m,wrong:w,key:g[1]};},
+  N(l){const n=l===1?pick([5,10,12,15,20,30,40,50]):l===2?pick([16,18,24,25,35,45,60,75]):pick([22,37,46,58,63,84,99,73]);const d=n+pick([1,2,10,-10].filter(x=>n+x>0&&n+x<=100));
+    return{area:'N',vis:`<div class="big-n">$${n}</div>`,q:'Di el precio.',model:cap(dol(n))+'.',wrong:cap(dol(d))+'.',key:'$'+n};},
+  H(l){const one=PL.filter(x=>!x[1].includes(' comercial'));const p=[...shuffle(one).slice(0,2),pick(PL.filter(x=>!0))];while(p[2]===p[0]||p[2]===p[1])p[2]=pick(PL);const two=l>1;const m=`Hay ${unA(p[0][1])}${two?` y dos ${p[1][1].slice(3).replace(/([aeiouáéó])$/,'$1s').replace(/(n|l|r|d)$/,'$1es').replace('cafés','cafés')}`:''}. No hay ${p[2][1].slice(3)}.`;
+    const w=m.replace(/^Hay (una|un) /,(x,a)=>'Hay '+(a==='un'?'una':'un')+' ');
+    return{area:'H',vis:`<div class="ems">${p[0][0]} ${two?p[1][0]+p[1][0]:''} <span style="opacity:.3">${p[2][0]}</span>❌</div><div class="sub">${p[0][1].slice(3)}${two?' · 2 '+p[1][1].slice(3):''} · <s>${p[2][1].slice(3)}</s></div>`,q:'¿Qué hay en el barrio? ¿Qué no hay?',model:m,wrong:w,key:p[0][1]};},
+  R(l){const p=pick(PL);const m=`Voy ${al(p[1])} para ${p[2]}.`;const w=Math.random()<.5?m.replace(' al ',' a el ').replace(' a la ',' al '):m.replace('para '+p[2].split(' ')[0],'para '+({comprar:'compro',ver:'veo',ir:'voy',estudiar:'estudio',sacar:'saco',correr:'corro',conversar:'converso',hacer:'hago',nadar:'nado',comer:'como'}[p[2].split(' ')[0]]));
+    return{area:'R',vis:objHTML(p[0],1,null,l<3?`${p[1]} · ${p[3]}`:p[3]),q:'¿Adónde vas y para qué?',model:m,wrong:w===m?m.replace('Voy','Va'):w,key:p[1]};},
+  K(l){const a=pick(ACAB);const third=l>1&&Math.random()<.5;const w3=pick(WHO3);const m=third?`${w3[1]} acaba de ${a[1]}.`:`Acabo de ${a[1]}.`;
+    const wv={ver:'veo',correr:'corro',comprar:'compro',comer:'como',estudiar:'estudio',nadar:'nado',sacar:'saco',lavar:'lavo'}[a[1].split(' ')[0]];
+    return{area:'K',vis:objHTML(a[0],1,null,third?w3[0]:'yo'),q:third?`${cap(w3[0])} just ${a[2]}.`:`You just ${a[2]}.`,model:m,wrong:m.replace('de '+a[1].split(' ')[0],'de '+wv),key:a[1]};},
+  T(l){const c=pick(CH);const me=Math.random()<.45;const w3=pick(WHO3);const m=me?`Yo ${c[2]} ${chObj(c)}.`.replace('  ',' '):`${w3[1]} ${c[3]} ${chObj(c)}.`.replace('  ',' ');
+    const w=me?m.replace(' '+c[2]+' ',' '+c[3]+' ').replace(' '+c[2]+'.',' '+c[3]+'.'):m.replace(' '+c[3]+' ',' '+c[2]+' ').replace(' '+c[3]+'.',' '+c[2]+'.');
+    return{area:'T',vis:objHTML(c[0],1,null,me?'yo':w3[0]),q:me?`What do you do? (${c[4].replace('s ',' ').replace(/^(\w+?)es /,'$1 ')})`:`${cap(w3[0])} ${c[4]}.`,model:m.replace(/\s+\./,'.'),wrong:w.replace(/\s+\./,'.'),key:c[1]};},
+  B(l){const t=Math.floor(Math.random()*4);
+    if(t===0){const g=pick(GOODS);return{area:'B',vis:objHTML(g[0],g[2]?3:1,'?',gname(g)),q:`Pregúntame el precio de ${g[1]}.`.replace(' de el ',' del '),model:`¿Cuánto ${g[2]?'cuestan':'cuesta'} ${g[1]}?`,wrong:`¿Cuánto ${g[2]?'cuesta':'cuestan'} ${g[1]}?`,key:g[1]};}
+    if(t===1){const p=pick(PL);return{area:'B',vis:objHTML(p[0],1,null,p[3]),q:`Pregúntame adónde voy para ${p[2]}.`,model:`¿Adónde vas para ${p[2]}?`,wrong:`¿Adónde voy para ${p[2]}?`,key:p[2]};}
+    if(t===2){return{area:'B',vis:objHTML('🤔',1,null,''),q:'Pregúntame qué acabo de hacer.',model:'¿Qué acabas de hacer?',wrong:'¿Qué acabo de hacer?',key:'acabas'};}
+    const c=pick(CH);return{area:'B',vis:objHTML(c[0],1,null,''),q:`Pregúntame quién ${c[3]} ${chObj(c)} en mi casa.`.replace('  ',' '),model:`¿Quién ${c[3]} ${chObj(c)} en tu casa?`.replace('  ',' '),wrong:`¿Quién ${c[2]} ${chObj(c)} en tu casa?`.replace('  ',' '),key:c[1]};}
+};
+
+/* ================= niveles adaptativos ================= */
+function newLevel(start=2){return{l:start,streak:0,miss:0};}
+function bump(L,ok){if(ok){L.streak++;L.miss=0;if(L.streak>=3&&L.l<3){L.l++;L.streak=0;toast('Nivel '+L.l+' ▲');return 1;}}else{L.miss++;L.streak=0;if(L.miss>=2&&L.l>1){L.l--;L.miss=0;toast('Nivel '+L.l+' ▼');return -1;}}return 0;}
+const LVNAME={1:'Nivel 1 · elegir',2:'Nivel 2 · decir',3:'Nivel 3 · sin pistas'};
+
+/* ================= componente de ejercicio oral / elegir ================= */
+/* render(it, level, onDone(ok)) en un contenedor; nivel 1 = elegir; 2-3 = decir (espacio, 1, 2) */
+let KEY=null;
+function exercise(box,it,level,onDone,hud=''){
+  const t0=now();let done=false,shown=false;
+  const finish=(ok,extra={})=>{if(done)return;done=true;KEY=null;const ms=Math.round(now()-t0);log({area:it.area,lvl:level,ok,item:it.q.replace(/<[^>]+>/g,'')+(it.key?` [${it.key}]`:''),model:it.model,ms,...extra});setTimeout(()=>onDone(ok),ok?450:1300);};
+  if(level===1){const opts=shuffle([[it.model,1],[it.wrong,0]]);
+    box.innerHTML=`${hud}<div class="ex"><div class="vis">${it.vis}</div><div><div class="prompt">${it.q}</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-r="${o[1]}"><kbd>${k+1}</kbd>${o[0]}</button>`).join('')}</div><div class="fbk"></div></div></div>`;
+    const choose=b=>{if(done)return;const ok=b.dataset.r==='1';b.classList.add(ok?'r':'w');if(!ok)box.querySelector('.opt[data-r="1"]').classList.add('r');say(it.model);finish(ok,{mode:'elegir'});};
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b));KEY=k=>{if(k==='1'||k==='2')choose(box.querySelectorAll('.opt')[+k-1]);};
+  }else{
+    box.innerHTML=`${hud}<div class="ex"><div class="vis">${it.vis}</div><div><div class="prompt">${it.q}</div><div class="model">${it.model}</div>
+      <div class="ctrl"><button class="btn" data-a="s">Respuesta <kbd>espacio</kbd></button><button class="btn ok" data-a="y">Bien <kbd>1</kbd></button><button class="btn no" data-a="n">Mal <kbd>2</kbd></button><span class="sub" data-l style="margin:0 0 0 6px"></span></div></div></div>`;
+    const show=()=>{if(!shown){shown=true;box.querySelector('[data-l]').textContent=sec(Math.round(now()-t0));}box.querySelector('.model').classList.add('on');say(it.model);};
+    box.querySelector('[data-a="s"]').onclick=show;box.querySelector('[data-a="y"]').onclick=()=>{show();finish(true,{mode:'oral'});};box.querySelector('[data-a="n"]').onclick=()=>{show();finish(false,{mode:'oral'});};
+    KEY=(k,e)=>{if(k===' '){e.preventDefault();show();}if(k==='1'){show();finish(true,{mode:'oral'});}if(k==='2'){show();finish(false,{mode:'oral'});}};
+  }
+}
+const hudHTML=(lv,area,n,extra='')=>`<div class="hud"><span class="pill lv">${LVNAME[lv]}</span><span class="pill ar">${AREAS[area]}</span><span class="pill">${n}</span>${extra}</div>`;
+
+/* ================= actividades ================= */
+function defAct(id,o){ACTS[id]={id,...o,enter:null,secs:0};}
+
+/* --- Diagnóstico y prueba final (mismos objetivos) --- */
+let TEST=null;
+function testSet(){if(TEST)return TEST;const plan=['C','C','N','H','R','R','K','T','T','B'];TEST=plan.map(a=>GEN[a](2));return TEST;}
+function runTest(kind){const set=kind==='pre'?testSet():shuffle(testSet());let i=0;const box=$('#aBody');
+  const step=()=>{if(i>=set.length){const e=LOG.filter(x=>x.act===kind);box.innerHTML=`<div class="card" style="text-align:center;padding:30px"><div class="big-n">${e.filter(x=>x.ok).length} / ${e.length}</div><p class="lead" style="margin:6px auto">${kind==='pre'?'Punto de partida guardado. Vuelve al menú: la actividad recomendada ya tiene en cuenta estos resultados.':'Compáralo con el diagnóstico en 📊 Datos.'}</p><button class="btn pr lg" onclick="home()">Menú</button></div>`;return;}
+    exercise(box,set[i],2,()=>{i++;step();},hudHTML(2,set[i].area,`${i+1} / ${set.length}`,'<span class="pill">Sin ayuda. Una sola vez.</span>'));};step();}
+defAct('pre',{name:'Diagnóstico',ic:'🧭',desc:'10 frases, una de cada tema. Punto de partida.',min:4,diag:1,lead:'Responde sin ayuda. La profe marca bien o mal. No se repite nada.',run:()=>runTest('pre')});
+defAct('post',{name:'Prueba final',ic:'🏁',desc:'Las mismas 10 frases. ¿Cuánto mejoraste?',min:4,diag:1,lead:'Las mismas frases del diagnóstico, en otro orden. Mide lo que mejoraste hoy.',run:()=>runTest('post')});
+
+/* --- Tienda online --- */
+defAct('shop',{name:'Tienda online',ic:'🛍️',desc:'Precios, carrito y preguntas al vendedor.',areas:['C','N','B','H'],min:8,lead:'Productos con su precio. Dile el precio, pregunta como cliente y calcula el total del carrito.',run(){
+  const L=newLevel(2);let n=0,cart=[];const box=$('#aBody');const prods=shuffle(GOODS).slice(0,10);
+  box.innerHTML=`<div class="store"><div><div class="prods" id="prods">${prods.map((g,i)=>`<div class="prod" data-i="${i}"><div class="e">${g[2]?g[0]+g[0]:g[0]}</div><div class="n">${gname(g)}</div><span class="ptag">$${g[3]}</span></div>`).join('')}</div><div id="shopEx" style="margin-top:14px"></div></div>
+    <div class="cart"><h3>🛒 Carrito</h3><div id="cartL"><div class="sub">Vacío</div></div><div class="tot" id="cartT"></div><div class="sub" style="margin-top:8px">Cada 4 respuestas, una cosa entra al carrito y toca decir el total.</div></div></div>`;
+  const drawCart=()=>{$('#cartL').innerHTML=cart.map(g=>`<div class="ln"><span>${g[0]} ${gname(g)}</span><b>$${g[3]}</b></div>`).join('')||'<div class="sub">Vacío</div>';$('#cartT').textContent=cart.length?'Total: $'+cart.reduce((s,g)=>s+g[3],0):'';};
+  const step=()=>{n++;$$('.prod').forEach(p=>p.classList.remove('hl'));let it;
+    if(n%4===0&&cart.length<3){const g=pick(prods.filter(x=>!cart.includes(x)));cart.push(g);drawCart();const tot=cart.reduce((s,x)=>s+x[3],0);
+      if(tot<=100){it={area:'N',vis:`<div class="ems">${cart.map(x=>x[0]).join('')}</div><span class="ptag">$${tot}</span>`,q:'¿Cuánto es el total del carrito?',model:`En total, ${dol(tot)}.`,wrong:`En total, ${dol(tot+10>100?tot-10:tot+10)}.`,key:'total '+tot};}}
+    if(!it){const a=pickArea(['C','C','N','B','H'].filter(x=>x!=='H'||n%5===0));
+      if(a==='C'||a==='B'){const g=pick(prods);const hi=$(`.prod[data-i="${prods.indexOf(g)}"]`);hi.classList.add('hl');
+        it=a==='C'?{area:'C',vis:objHTML(g[0],g[2]?3:1,g[3],L.l<3?gname(g):''),q:L.l<3?`¿Cuánto ${g[2]?'cuestan':'cuesta'} ${g[1]}?`:'Eres el vendedor: di el precio.',model:`${cap(g[1])} ${g[2]?'cuestan':'cuesta'} ${dol(g[3])}.`,wrong:`${cap(g[1])} ${g[2]?'cuesta':'cuestan'} ${dol(g[3])}.`,key:g[1]}
+          :{area:'B',vis:objHTML(g[0],g[2]?3:1,'?',gname(g)),q:'Eres el cliente: pregunta el precio.',model:`¿Cuánto ${g[2]?'cuestan':'cuesta'} ${g[1]}?`,wrong:`¿Cuánto ${g[2]?'cuesta':'cuestan'} ${g[1]}?`,key:g[1]};}
+      else if(a==='H'){const s=shuffle(prods).slice(0,3);const art=g=>(g[2]?'unos ':(g[1].startsWith('la ')?'una ':'un '))+gname(g);it={area:'H',vis:`<div class="ems">${s.map(x=>x[0]).join('')}</div>`,q:'¿Qué hay en la tienda? (tres cosas)',model:`Hay ${art(s[0])}, ${art(s[1])} y ${art(s[2])}.`,wrong:`Está ${art(s[0])}, ${art(s[1])} y ${art(s[2])}.`,key:'hay tienda'};}
+      else it=GEN.N(L.l);}
+    exercise($('#shopEx'),it,L.l,ok=>{bump(L,ok);step();},hudHTML(L.l,it.area,`#${n}`));};
+  step();}});
+
+/* --- Chat --- */
+defAct('chat',{name:'Chat con Vale',ic:'💬',desc:'Escribe respuestas reales a mensajes de una amiga.',areas:['R','K','C','H','T'],min:8,lead:'Vale te escribe. Contesta por escrito, con frases completas. Se corrige solo.',run(){
+  const L=newLevel(1);let n=0;const box=$('#aBody');
+  box.innerHTML=`<div class="hud" id="chHud"></div><div class="phone"><div class="hd"><div class="av">V</div><div><b>Vale</b><div class="sub" style="margin:0;font-size:12px">en línea</div></div></div><div class="msgs" id="msgs"></div>
+    <div class="compose"><input id="chIn" placeholder="Escribe…" autocomplete="off" spellcheck="false"><button class="btn pr" id="chSend">Enviar</button></div></div>`;
+  const add=(cls,html)=>{const d=document.createElement('div');d.className='bub '+cls;d.innerHTML=html;$('#msgs').appendChild(d);$('#msgs').scrollTop=1e6;};
+  const Q={
+    R:()=>{const p=pick(PL);return{area:'R',msg:`¿Adónde vas el sábado? ${p[0]} (${p[3]})`,start:'Voy ',model:`Voy ${al(p[1])} para ${p[2]}.`,check:g=>g.includes(norm(al(p[1])))&&g.includes('para '+norm(p[2].split(' ')[0])),why:g=>!g.includes(norm(al(p[1])))?(p[1].startsWith('el ')?'el → al':'la → a la'):'para + verbo sin cambiar',key:p[1]};},
+    K:()=>{const a=pick(ACAB);return{area:'K',msg:`¿Qué haces? ¿Estás libre? (you just ${a[2]} ${a[0]})`,start:'Acabo de ',model:`Acabo de ${a[1]}.`,check:g=>g.includes('acabo de '+norm(a[1].split(' ')[0])),why:()=>'acabo de + verbo sin cambiar',key:a[1]};},
+    C:()=>{const g=pick(GOODS);return{area:'C',msg:`¿Cuánto ${g[2]?'cuestan':'cuesta'} ${g[1]} que compraste? ${g[0]} ($${g[3]})`,start:cap(g[1])+' ',model:`${cap(g[1])} ${g[2]?'cuestan':'cuesta'} ${dol(g[3])}.`,check:x=>new RegExp('\\b'+(g[2]?'cuestan':'cuesta')+'\\b').test(x)&&x.includes(norm(num(g[3]).split(' ')[0])),why:x=>new RegExp('\\b'+(g[2]?'cuestan':'cuesta')+'\\b').test(x)?'número':(g[2]?'muchas cosas → cuestan':'una cosa → cuesta'),key:g[1]};},
+    H:()=>{const p=shuffle(PL).slice(0,2);return{area:'H',msg:`¿Qué hay cerca de tu casa? ${p[0][0]} ${p[1][0]}`,start:'Hay ',model:`Hay ${unA(p[0][1])} y ${unA(p[1][1])}.`,check:g=>g.includes('hay')&&g.includes(norm(unA(p[0][1])))&&g.includes(norm(unA(p[1][1]))),why:g=>!g.includes('hay')?'para decir que existe: hay':'un / una',key:p[0][1]};},
+    T:()=>{const c=pick(CH);return{area:'T',msg:`¿Qué haces tú en casa? ${c[0]} (${c[1].split(' ')[0]})`,start:'Yo ',model:`Yo ${c[2]} ${chObj(c)}.`.replace(/\s+\./,'.'),check:g=>g.includes(norm(c[2])),why:g=>g.includes(norm(c[3]))?'yo → '+c[2]:'verbo de la tarea',key:c[1]};}
+  };
+  let cur=null,t0=0;
+  const next=()=>{n++;const a=pickArea(['R','K','C','H','T']);cur=Q[a]();t0=now();$('#chHud').innerHTML=`<span class="pill lv">${L.l===1?'Nivel 1 · con inicio de frase':'Nivel 2 · sin ayuda'}</span><span class="pill ar">${AREAS[a]}</span><span class="pill">#${n}</span>`;
+    const tp=document.createElement('div');tp.className='typing';tp.textContent='Vale está escribiendo…';$('#msgs').appendChild(tp);$('#msgs').scrollTop=1e6;
+    setTimeout(()=>{tp.remove();add('them',cur.msg.replace(/(\p{Extended_Pictographic}+)/gu,'<span class="e">$1</span>'));$('#chIn').value=L.l===1?cur.start:'';$('#chIn').focus();},700);};
+  const send=()=>{const v=$('#chIn').value.trim();if(!v||!cur)return;add('me',v.replace(/</g,'&lt;'));const g=norm(v);const ok=cur.check(g);
+    log({area:cur.area,lvl:L.l,ok,item:`Chat: ${cur.msg.replace(/[\p{Extended_Pictographic}\uFE0F]/gu,'').replace(/\s+/g,' ').replace(' )',')').trim()} [${cur.key}]`,model:cur.model,ms:Math.round(now()-t0),mode:'escrito',typed:v});
+    if(!ok)add('fix',`✏️ ${cur.model} <i>(${cur.why(g)})</i>`);else if(norm(cur.model)!==g&&strip(v)===v&&strip(cur.model)!==cur.model)add('fix','✓ ¡Bien! (ojo a las tildes: '+cur.model+')');
+    bump(L,ok);cur=null;setTimeout(next,ok?500:1600);};
+  $('#chSend').onclick=send;$('#chIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();send();}};
+  add('them','¡Hola! 👋 ¿Tienes un minuto?');setTimeout(next,600);}});
+
+/* --- Contrarreloj --- */
+defAct('speed',{name:'Contrarreloj',ic:'⏱️',desc:'60 segundos. Frases de tus puntos débiles.',areas:['C','N','H','R','K','T','B'],min:6,lead:'Rondas de 60 segundos. Aparecen más frases de lo que más te cuesta. Al final ves tus tiempos.',run(){
+  const box=$('#aBody');let round=0;
+  const intro=()=>{const w=weakArea(Object.keys(AREAS));box.innerHTML=`<div class="card" style="text-align:center;padding:28px"><div class="big-n">60 s</div><p class="lead" style="margin:6px auto">Más preguntas de: <b>${AREAS[w]}</b>. Responde rápido; la profe marca <kbd>1</kbd> bien / <kbd>2</kbd> mal.</p><button class="btn pr lg" id="go">Empezar ronda ${round+1} <kbd>espacio</kbd></button></div>`;$('#go').onclick=start;KEY=(k,e)=>{if(k===' '){e.preventDefault();start();}};};
+  const start=()=>{round++;let left=60,res=[];const t=setInterval(()=>{left-=.2;const b=$('#tb');if(b)b.style.width=(left/60*100)+'%';if(left<=0){clearInterval(t);end(res);}},200);
+    const step=()=>{if(left<=0)return;const a=pickArea(Object.keys(AREAS));const it=GEN[a](2);const holder=document.createElement('div');box.innerHTML=`<div class="timerbar"><i id="tb" style="width:${left/60*100}%"></i></div>`;box.appendChild(holder);
+      const t0=now();exercise(holder,it,2,ok=>{res.push({ok,ms:Math.round(now()-t0),area:a});step();},hudHTML(2,a,`Ronda ${round} · ${res.length+1}`));};
+    step();};
+  const end=res=>{KEY=null;const mx=Math.max(8000,...res.map(r=>r.ms));const w=Math.max(320,res.length*46);
+    const bars=res.map((r,i)=>{const h=Math.min(150,r.ms/mx*150);return `<rect x="${20+i*44}" y="${170-h}" width="32" height="${h}" rx="6" fill="${r.ok?'#2E9E62':'#E5484D'}"/><text x="${36+i*44}" y="186" text-anchor="middle" font-size="11" fill="#646A7D">${(r.ms/1000).toFixed(1)}</text>`;}).join('');
+    box.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><div class="kick">Ronda ${round}</div><div class="big-n">${res.filter(r=>r.ok).length} / ${res.length}</div></div><div class="sub">Tiempo medio al acertar: <b>${sec(median(res.filter(r=>r.ok).map(r=>r.ms)))}</b></div></div>
+      <svg viewBox="0 0 ${w} 195" style="width:100%;max-height:220px"><line x1="10" y1="170" x2="${w}" y2="170" stroke="#E2E5EE"/>${bars}</svg><div class="sub">Cada barra es una respuesta: verde = bien, roja = mal; la altura es el tiempo (segundos).</div>
+      <div class="row" style="margin-top:10px"><button class="btn pr lg" id="again">Otra ronda</button><button class="btn lg" onclick="home()">Menú</button></div></div>`;$('#again').onclick=intro;};
+  intro();}});
+
+/* --- ¿Bien o mal? --- */
+defAct('judge',{name:'¿Bien o mal?',ic:'🕵️',desc:'Detecta el error y corrígelo.',areas:['C','H','R','K','T','B'],min:6,lead:'Algunas frases tienen un error. Di si está bien o mal y, si está mal, corrígela en voz alta.',run(){
+  const box=$('#aBody');let n=0;
+  const step=()=>{n++;const a=pickArea(['C','H','R','K','T','B']);const it=GEN[a](2);const bad=Math.random()<.55&&it.wrong!==it.model;const shown=bad?it.wrong:it.model;const t0=now();let stage=0;
+    box.innerHTML=`${hudHTML(2,a,'#'+n)}<div class="ex"><div class="vis">${it.vis}</div><div><div class="sub">${it.q}</div><div class="prompt" style="font-size:clamp(22px,2.6vw,32px)">«${shown}»</div>
+      <div class="ctrl" id="jb"><button class="btn ok lg" data-j="1">Está bien <kbd>1</kbd></button><button class="btn no lg" data-j="0">Tiene un error <kbd>2</kbd></button></div><div class="fbk" id="jf"></div></div></div>`;
+    const judge=v=>{if(stage)return;stage=1;const ok=(v===1)!==bad;const ms=Math.round(now()-t0);
+      if(!bad||!ok){log({area:a,lvl:2,ok,item:`Juzgar: «${shown}»`,model:it.model,ms,mode:'reconoce'});$('#jf').innerHTML=(ok?'<span class="okc">Correcto.</span> ':'<span class="noc">No.</span> ')+(bad?`La forma correcta: <b>${it.model}</b>`:'La frase estaba bien.');say(it.model);KEY=null;setTimeout(step,ok?900:2000);return;}
+      log({area:a,lvl:2,ok:true,item:`Detectar error: «${shown}»`,model:it.model,ms,mode:'reconoce'});
+      $('#jf').innerHTML='<span class="okc">¡Sí, tiene un error!</span> Ahora corrígela en voz alta.';$('#jb').innerHTML=`<button class="btn" id="jsh">Ver corrección <kbd>espacio</kbd></button><button class="btn ok" id="jy">La corrigió bien <kbd>1</kbd></button><button class="btn no" id="jn">No <kbd>2</kbd></button>`;
+      const fin=ok2=>{if(stage===2)return;stage=2;log({area:a,lvl:3,ok:ok2,item:`Corregir: «${shown}»`,model:it.model,ms:Math.round(now()-t0),mode:'oral'});$('#jf').innerHTML=`<b>${it.model}</b>`;say(it.model);KEY=null;setTimeout(step,ok2?800:1700);};
+      $('#jsh').onclick=()=>{$('#jf').innerHTML=`<b>${it.model}</b>`;};$('#jy').onclick=()=>fin(true);$('#jn').onclick=()=>fin(false);
+      KEY=(k,e)=>{if(k===' '){e.preventDefault();$('#jsh').click();}if(k==='1')fin(true);if(k==='2')fin(false);};};
+    $$('#jb [data-j]').forEach(b=>b.onclick=()=>judge(+b.dataset.j));KEY=k=>{if(k==='1')judge(1);if(k==='2')judge(0);};};
+  step();}});
+
+/* --- Semana de tareas --- */
+defAct('week',{name:'La semana en casa',ic:'🗓️',desc:'Quién hace qué y cuándo: yo lavo, ella saca…',areas:['T','B'],min:7,lead:'Mira el cuadro de tareas. Responde quién hace qué cada día (y a veces pregunta tú).',run(){
+  const box=$('#aBody');const L=newLevel(2);let n=0;const days=['lunes','martes','miércoles','jueves','viernes'];const people=[['yo','Yo'],...shuffle(WHO3).slice(0,3)];
+  const grid=people.map(()=>days.map(()=>pick(CH)));
+  const table=(r,c)=>`<table class="week"><tr><th></th>${days.map(d=>`<th>${d}</th>`).join('')}</tr>${people.map((p,i)=>`<tr><td class="who">${p[0]}</td>${days.map((d,j)=>`<td class="${i===r&&j===c?'hl':''}" title="${grid[i][j][1]}">${grid[i][j][0]}</td>`).join('')}</tr>`).join('')}</table>
+    <div class="legend">${CH.map(c=>`<span>${c[0]} ${c[1]}</span>`).join('')}</div>`;
+  const step=()=>{n++;const r=Math.floor(Math.random()*people.length),c=Math.floor(Math.random()*days.length);const ch=grid[r][c],p=people[r],me=r===0;let it;
+    if(pickArea(['T','T','B'])==='B'&&!me){it={area:'B',vis:objHTML(ch[0],1,null,days[c]),q:`Pregúntame quién ${ch[3]} ${chObj(ch)} el ${days[c]}.`.replace('  ',' '),model:`¿Quién ${ch[3]} ${chObj(ch)} el ${days[c]}?`.replace('  ',' '),wrong:`¿Quién ${ch[2]} ${chObj(ch)} el ${days[c]}?`.replace('  ',' '),key:ch[1]};}
+    else{const m=`El ${days[c]}, ${me?'yo '+ch[2]:p[0]+' '+ch[3]} ${chObj(ch)}.`.replace(/\s+\./,'.');const w=`El ${days[c]}, ${me?'yo '+ch[3]:p[0]+' '+ch[2]} ${chObj(ch)}.`.replace(/\s+\./,'.');
+      it={area:'T',vis:objHTML(ch[0],1,null,L.l<3?ch[1]:''),q:me?`¿Qué haces tú el ${days[c]}?`:`¿Qué hace ${p[0].replace('mi ','tu ')} el ${days[c]}?`,model:m,wrong:w,key:ch[1]+(me?' (yo)':' (él/ella)')};}
+    box.innerHTML=table(r,c)+'<div id="wkEx"></div>';exercise($('#wkEx'),it,L.l,ok=>{bump(L,ok);step();},hudHTML(L.l,it.area,'#'+n));};
+  step();}});
+
+/* ================= menú ================= */
+const ORDER=['pre','shop','chat','speed','judge','week','post'];
+const ACT_FOR={C:'shop',N:'shop',H:'shop',R:'chat',K:'chat',T:'week',B:'judge'};
+function ring(p){const r=26,c=2*Math.PI*r,v=p==null?0:p;return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#E2E5EE" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${p==null?'#E2E5EE':p>=80?'#2E9E62':p>=60?'#F2A01C':'#E5484D'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" font-family="Inter" fill="#14161F">${p==null?'—':p+'%'}</text></svg>`;}
+function renderMenu(){const hasPre=LOG.some(x=>x.act==='pre');const w=hasPre||LOG.length>4?weakArea(Object.keys(AREAS)):null;const rec=w?ACT_FOR[w]:null;
+  $('#menu').innerHTML=ORDER.map(id=>{const a=ACTS[id];const e=LOG.filter(x=>x.act===id);const p=pct(e.filter(x=>x.ok).length,e.length);const r=RATE[id];
+    return `<button class="tile ${a.diag?'diag':''} ${id===rec?'recd':''}" data-id="${id}"><span class="rec">Recomendada · ${AREAS[w]||''}</span><div><div class="ic">${a.ic}</div><h3>${a.name}</h3><p>${a.desc}</p></div>${a.diag&&!e.length?'<div></div>':ring(p)}
+      <div class="meta"><span>~${a.min} min</span><span>${e.length} resp.</span><span>${r?`gustó ${r.g}/5 · ayudó ${r.a}/5`:'sin valorar'}</span></div></button>`;}).join('');
+  $$('#menu .tile').forEach(t=>t.onclick=()=>openAct(t.dataset.id));}
+function openAct(id){const a=ACTS[id];curAct=id;a.enter=now();a.count0=LOG.filter(x=>x.act===id).length;KEY=null;
+  $('#aKick').textContent=`${a.ic} ${a.diag?'Medición':'Actividad'} · ~${a.min} min`;$('#aTitle').textContent=a.name;$('#aLead').textContent=a.lead;
+  $$('.view').forEach(v=>v.classList.remove('on'));$('#v-act').classList.add('on');$('#main').scrollTop=0;a.run();updLive();}
+function leaveAct(){if(!curAct)return null;const a=ACTS[curAct];if(a.enter){a.secs+=(now()-a.enter)/1000;a.enter=null;}const id=curAct,did=LOG.filter(x=>x.act===id).length-a.count0;curAct=null;KEY=null;return did>=3&&!a.diag?id:null;}
+function home(){const toRate=leaveAct();$('#aBody').innerHTML='';$$('.view').forEach(v=>v.classList.remove('on'));$('#v-menu').classList.add('on');renderMenu();updLive();if(toRate)askRate(toRate);}
+window.home=home;
+
+/* ================= valoración ================= */
+let rateFor=null,rg=null,ra=null;
+const G5=[['😴','nada'],['😐','poco'],['🙂','bien'],['😀','mucho'],['🔥','me encantó']],A5=[['🤷','nada'],['🙂','poco'],['👍','algo'],['💪','bastante'],['🚀','muchísimo']];
+function askRate(id){rateFor=id;rg=ra=null;$('#rateAct').textContent=ACTS[id].ic+' '+ACTS[id].name;
+  $('#rG').innerHTML=G5.map((x,i)=>`<button data-v="${i+1}">${x[0]}<small>${x[1]}</small></button>`).join('');$('#rA').innerHTML=A5.map((x,i)=>`<button data-v="${i+1}">${x[0]}<small>${x[1]}</small></button>`).join('');
+  $$('#rG button').forEach(b=>b.onclick=()=>{rg=+b.dataset.v;$$('#rG button').forEach(x=>x.classList.toggle('on',x===b));});
+  $$('#rA button').forEach(b=>b.onclick=()=>{ra=+b.dataset.v;$$('#rA button').forEach(x=>x.classList.toggle('on',x===b));});$('#rate').classList.add('on');}
+$('#rOk').onclick=()=>{if(rateFor&&(rg||ra)){RATE[rateFor]={g:rg??'—',a:ra??'—'};}$('#rate').classList.remove('on');renderMenu();toast('Guardado');};
+$('#rSkip').onclick=()=>{$('#rate').classList.remove('on');};
+
+/* ================= análisis ================= */
+function analyze(){
+  const A={};Object.keys(AREAS).forEach(k=>{const f=x=>x.area===k;const pre=LOG.filter(x=>x.act==='pre'&&f(x)),post=LOG.filter(x=>x.act==='post'&&f(x)),mid=LOG.filter(x=>x.act!=='pre'&&x.act!=='post'&&f(x));
+    A[k]={pre:pct(pre.filter(x=>x.ok).length,pre.length),post:pct(post.filter(x=>x.ok).length,post.length),mid:pct(mid.filter(x=>x.ok).length,mid.length),n:mid.length,med:median(mid.filter(x=>x.ok&&x.ms).map(x=>x.ms))};});
+  const P={};ORDER.forEach(id=>{const e=LOG.filter(x=>x.act===id);const h=Math.floor(e.length/2);const f1=e.slice(0,h),f2=e.slice(h);const a=ACTS[id];
+    P[id]={n:e.length,acc:pct(e.filter(x=>x.ok).length,e.length),d:e.length>=6?pct(f2.filter(x=>x.ok).length,f2.length)-pct(f1.filter(x=>x.ok).length,f1.length):null,med:median(e.filter(x=>x.ok&&x.ms).map(x=>x.ms)),
+      mins:Math.round((a.secs+(a.enter?(now()-a.enter)/1000:0))/60*10)/10,maxLv:e.length?Math.max(...e.map(x=>x.lvl||0)):null,rate:RATE[id]||null};});
+  const preN=LOG.filter(x=>x.act==='pre'),postN=LOG.filter(x=>x.act==='post');
+  const pre=pct(preN.filter(x=>x.ok).length,preN.length),post=pct(postN.filter(x=>x.ok).length,postN.length);
+  const rep={};LOG.filter(x=>!x.ok).forEach(x=>{const k=x.model;rep[k]=(rep[k]||0)+1;});const twice=Object.entries(rep).filter(e=>e[1]>1).map(e=>e[0]);
+  return{A,P,pre,post,twice,total:LOG.length,acc:pct(LOG.filter(x=>x.ok).length,LOG.length),med:median(LOG.filter(x=>x.ok&&x.ms).map(x=>x.ms))};}
+function conclusions(z){const helps=[],likes=[],weak=[],next=[];
+  const acts=ORDER.filter(id=>!ACTS[id].diag&&z.P[id].n);
+  const byD=acts.filter(id=>z.P[id].d!=null).sort((a,b)=>z.P[b].d-z.P[a].d);
+  byD.forEach(id=>{const p=z.P[id];if(p.d>=15)helps.push(`${ACTS[id].name}: +${p.d} puntos de la 1.ª a la 2.ª mitad`);});
+  acts.forEach(id=>{const r=z.P[id].rate;if(r&&+r.a>=4)helps.push(`${ACTS[id].name}: él dice que le ayudó (${r.a}/5)`);});
+  acts.filter(id=>z.P[id].rate&&+z.P[id].rate.g>=4).forEach(id=>likes.push(`${ACTS[id].name} (${z.P[id].rate.g}/5)`));
+  acts.filter(id=>z.P[id].rate&&+z.P[id].rate.g<=2).forEach(id=>likes.push(`No le gustó: ${ACTS[id].name} (${z.P[id].rate.g}/5)`));
+  Object.keys(AREAS).forEach(k=>{const a=z.A[k];if(a.n>=3&&a.mid<60)weak.push(`${AREAS[k]}: ${a.mid}%`);if(a.pre!=null&&a.post!=null&&a.post<a.pre)weak.push(`${AREAS[k]}: bajó del diagnóstico a la prueba final`);});
+  acts.forEach(id=>{const p=z.P[id];if(p.d!=null&&p.d<=-15)weak.push(`${ACTS[id].name}: empeoró durante la actividad (${p.d}) → cansancio o demasiado difícil`);});
+  Object.keys(AREAS).forEach(k=>{const a=z.A[k];if(a.pre!=null&&a.post!=null&&a.post-a.pre>=30)helps.push(`${AREAS[k]}: ${a.pre}% → ${a.post}% hoy`);});
+  if(z.pre!=null&&z.post!=null)next.push(`Ganancia de la clase: ${z.pre}% → ${z.post}%`);
+  const w=Object.keys(AREAS).filter(k=>z.A[k].n>=2).sort((a,b)=>z.A[a].mid-z.A[b].mid)[0];if(w)next.push(`Empezar la próxima clase por ${AREAS[w]} con «${ACTS[ACT_FOR[w]].name}».`);
+  const best=acts.map(id=>[id,(z.P[id].d||0)+((z.P[id].rate&&+z.P[id].rate.a)||0)*5+((z.P[id].rate&&+z.P[id].rate.g)||0)*3]).sort((a,b)=>b[1]-a[1])[0];if(best)next.push(`Dar más tiempo a «${ACTS[best[0]].name}» (mejor combinación de progreso y gusto).`);
+  const slow=Object.keys(AREAS).filter(k=>z.A[k].med>6000);if(slow.length)next.push(`Automatizar (respuesta lenta): ${slow.map(k=>AREAS[k]).join(', ')} → contrarreloj.`);
+  if(z.twice.length)next.push(`Repasar al inicio: ${z.twice.slice(0,4).join(' · ')}`);
+  return{helps,likes,weak,next};}
+
+/* ================= panel ================= */
+function renderDash(){const z=analyze(),c=conclusions(z);
+  $('#kpis').innerHTML=[[z.total,'respuestas'],[z.acc!=null?z.acc+'%':'—','acierto total'],[z.pre!=null?z.pre+'%':'—','diagnóstico'],[z.post!=null?z.post+'%':'—','prueba final'],[sec(z.med),'tiempo medio'],[fmt(secs),'tiempo de clase']].map(k=>`<div class="kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div></div>`).join('');
+  const li=a=>a.length?`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<div class="sub" style="margin:0">Faltan datos todavía.</div>';
+  $('#concl').innerHTML=`<div class="card c1"><h3>✅ Le ayuda a mejorar</h3>${li(c.helps)}</div><div class="card c4"><h3>❤️ Le gusta</h3>${li(c.likes)}</div><div class="card c2"><h3>⚠️ Le cuesta</h3>${li(c.weak)}</div><div class="card c3"><h3>➡️ Próxima clase</h3>${li(c.next)}</div>`;
+  /* gráfico por área */
+  const ks=Object.keys(AREAS),bw=12,gw=64,H=170;
+  const bar=(x,v,col)=>v==null?`<rect x="${x}" y="${H-3}" width="${bw}" height="3" fill="#E2E5EE"/>`:`<rect x="${x}" y="${H-v*1.5}" width="${bw}" height="${Math.max(2,v*1.5)}" rx="3" fill="${col}"/>`;
+  $('#chArea').innerHTML=`<svg viewBox="0 0 ${ks.length*gw+30} 215"><line x1="20" y1="${H}" x2="${ks.length*gw+20}" y2="${H}" stroke="#E2E5EE"/>${[50,100].map(v=>`<line x1="20" y1="${H-v*1.5}" x2="${ks.length*gw+20}" y2="${H-v*1.5}" stroke="#F0F1F5"/><text x="2" y="${H-v*1.5+4}" font-size="10" fill="#999">${v}</text>`).join('')}
+    ${ks.map((k,i)=>{const a=z.A[k],x=30+i*gw;return bar(x,a.pre,'#C7CBD8')+bar(x+bw+2,a.mid,'#5B5BD6')+bar(x+2*bw+4,a.post,'#2E9E62')+`<text x="${x+20}" y="${H+16}" text-anchor="middle" font-size="10" fill="#14161F">${AREAS[k].split(' ')[0].replace('Voy','Voy…')}</text><text x="${x+20}" y="${H+29}" text-anchor="middle" font-size="9" fill="#999">${a.n} resp.</text>`;}).join('')}</svg>
+    <div class="sub" style="font-size:12px">Gris = diagnóstico · azul = actividades · verde = prueba final</div>`;
+  /* línea de acierto acumulado */
+  const pts=[];let ok=0;LOG.forEach((x,i)=>{ok+=x.ok?1:0;pts.push([i,ok/(i+1)*100]);});const W=460;const sx=i=>20+(pts.length>1?i/(pts.length-1):0)*(W-30),sy=v=>170-v*1.5;
+  let seg='';let lastAct=null;LOG.forEach((x,i)=>{if(x.act!==lastAct){seg+=`<line x1="${sx(i)}" y1="15" x2="${sx(i)}" y2="170" stroke="#E2E5EE" stroke-dasharray="3 3"/><text x="${sx(i)+3}" y="24" font-size="10" fill="#646A7D">${ACTS[x.act]?.ic||''}</text>`;lastAct=x.act;}});
+  $('#chLine').innerHTML=pts.length?`<svg viewBox="0 0 ${W} 190">${seg}<line x1="20" y1="170" x2="${W}" y2="170" stroke="#E2E5EE"/><line x1="20" y1="${sy(80)}" x2="${W}" y2="${sy(80)}" stroke="#BFE5CF" stroke-dasharray="4 4"/><text x="${W-4}" y="${sy(80)-4}" text-anchor="end" font-size="10" fill="#2E9E62">80%</text>
+    <polyline points="${pts.map(p=>sx(p[0])+','+sy(p[1])).join(' ')}" fill="none" stroke="#5B5BD6" stroke-width="3" stroke-linejoin="round"/>${LOG.map((x,i)=>`<circle cx="${sx(i)}" cy="${x.ok?178:184}" r="2.4" fill="${x.ok?'#2E9E62':'#E5484D'}"/>`).join('')}</svg>
+    <div class="sub" style="font-size:12px">Línea = % de acierto acumulado · puntos abajo: cada respuesta (verde bien, rojo mal) · iconos = cambio de actividad</div>`:'<div class="sub">Sin datos todavía.</div>';
+  /* tabla por actividad */
+  $('#tActs').innerHTML=`<tr><th>Actividad</th><th>Resp.</th><th>Acierto</th><th>1.ª → 2.ª mitad</th><th>Tiempo medio</th><th>Nivel máx.</th><th>Min</th><th>Gustó</th><th>Ayudó</th></tr>`+ORDER.map(id=>{const p=z.P[id];return `<tr><td>${ACTS[id].ic} ${ACTS[id].name}</td><td>${p.n}</td><td>${p.acc!=null?p.acc+'%':'—'}</td><td>${p.d==null?'—':(p.d>0?'<span class="okc">+'+p.d+'</span>':p.d<0?'<span class="noc">'+p.d+'</span>':'0')}</td><td>${sec(p.med)}</td><td>${p.maxLv||'—'}</td><td>${p.mins||0}</td><td>${p.rate?p.rate.g:'—'}</td><td>${p.rate?p.rate.a:'—'}</td></tr>`;}).join('');
+  buildReport(z,c);}
+const sname=()=>$('#sName').value.trim();
+function buildReport(z,c){z=z||analyze();c=c||conclusions(z);const L=[];
+  L.push('=== INFORME · UNIDAD 6 · CLASE 2 (laboratorio: qué le funciona) ===');
+  L.push(`Alumno: ${sname()||'(sin nombre)'} · Fecha: ${new Date().toLocaleDateString('es-MX')} · Tiempo: ${fmt(secs)} · Exportado ${curAct?'durante «'+ACTS[curAct].name+'»':'desde el menú'}`);
+  L.push(`Respuestas: ${z.total} · Acierto: ${z.acc??'—'}% · Diagnóstico: ${z.pre??'—'}% · Prueba final: ${z.post??'—'}% · Tiempo medio al acertar: ${sec(z.med)}`);
+  L.push('','--- CONCLUSIONES ---','LE AYUDA: '+(c.helps.join(' · ')||'—'),'LE GUSTA: '+(c.likes.join(' · ')||'—'),'LE CUESTA: '+(c.weak.join(' · ')||'—'),'PRÓXIMA CLASE: '+(c.next.join(' · ')||'—'));
+  L.push('','--- POR ACTIVIDAD (resp · acierto · 1.ª→2.ª mitad · t. medio · nivel máx · min · gustó · ayudó) ---');
+  ORDER.forEach(id=>{const p=z.P[id];if(!p.n&&!p.rate)return;L.push(`${ACTS[id].name}: ${p.n} · ${p.acc??'—'}% · ${p.d==null?'—':(p.d>0?'+':'')+p.d} · ${sec(p.med)} · N${p.maxLv||'—'} · ${p.mins} min · ${p.rate?p.rate.g:'—'}/5 · ${p.rate?p.rate.a:'—'}/5`);});
+  L.push('','--- POR ÁREA (diagnóstico → actividades → prueba final · t. medio) ---');
+  Object.keys(AREAS).forEach(k=>{const a=z.A[k];L.push(`${AREAS[k]}: ${a.pre??'—'}% → ${a.mid??'—'}% (${a.n}) → ${a.post??'—'}% · ${sec(a.med)}`);});
+  L.push('','--- FALLÓ MÁS DE UNA VEZ ---',z.twice.join(' | ')||'nada');
+  L.push('','--- TODOS LOS FALLOS ---');[...new Map(LOG.filter(x=>!x.ok).map(x=>[x.item,x])).values()].forEach(x=>L.push(`  - [${ACTS[x.act]?.name}] [${AREAS[x.area]}] ${x.item}${x.typed?' → escribió «'+x.typed+'»':''} → ${x.model}`));
+  L.push('','--- NOTAS DE LA PROFE ---',$('#tNotes').value.trim()||'(ninguna)');
+  const data={pre:z.pre,post:z.post,acc:z.acc,areas:Object.fromEntries(Object.keys(AREAS).map(k=>[k,[z.A[k].pre,z.A[k].mid,z.A[k].post,z.A[k].n]])),acts:Object.fromEntries(ORDER.map(id=>[id,[z.P[id].n,z.P[id].acc,z.P[id].d,z.P[id].mins,z.P[id].rate?z.P[id].rate.g:null,z.P[id].rate?z.P[id].rate.a:null]]))};
+  L.push('','DATOS: '+JSON.stringify(data),'','Petición: prepara la siguiente clase según este informe.');
+  $('#report').value=L.join('\n');return $('#report').value;}
+$('#tNotes').addEventListener('input',()=>buildReport());
+function download(fn,c,type){const b=new Blob([c],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+$('#dCopy').onclick=async()=>{const t=buildReport();try{await navigator.clipboard.writeText(t);toast('Copiado');}catch(e){$('#report').select();document.execCommand('copy');toast('Copiado');}};
+$('#dDl').onclick=()=>download(`informe-u6-clase2-${(sname()||'alumno').toLowerCase().replace(/\s+/g,'-')}.txt`,buildReport(),'text/plain;charset=utf-8');
+const esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+$('#dStu').onclick=()=>{const z=analyze(),n=sname()||'Alumno';const fix=[...new Set(LOG.filter(x=>!x.ok).map(x=>x.model))].slice(0,16);
+  const rows=Object.keys(AREAS).map(k=>{const a=z.A[k];return `<tr><td>${AREAS[k]}</td><td>${a.pre??'—'}%</td><td>${a.mid??'—'}%</td><td><b>${a.post??'—'}%</b></td></tr>`;}).join('');
+  const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resumen · Unidad 6 · ${esc(n)}</title><style>body{font-family:system-ui,sans-serif;color:#14161F;max-width:760px;margin:0 auto;padding:26px;background:#F4F5F9;line-height:1.5}.box{background:#fff;border:1px solid #E2E5EE;border-radius:16px;padding:14px 18px;margin:10px 0}h1{margin:0}h2{font-size:18px;margin:0 0 8px;color:#5B5BD6}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #E2E5EE;text-align:left;font-size:15px}.ok{color:#2E9E62}</style></head><body>
+<div style="color:#646A7D;font-size:13px;letter-spacing:.1em">UNIDAD 6 · CLASE 2 · ${esc(new Date().toLocaleDateString('es-MX'))}</div><h1>Resumen de ${esc(n)}</h1>
+<div class="box"><h2>Reglas</h2><b>Cuesta</b> (una cosa) · <b>cuestan</b> (muchas): La gorra cuesta once dólares. Los tenis cuestan treinta y cinco dólares.<br><b>Hay</b> un cine · <b>No hay</b> biblioteca.<br><b>Voy al / a la</b> + lugar + <b>para</b> + verbo. · <b>Acabo de</b> + verbo.<br>Tareas: <b>yo</b> lavo, saco, doblo, limpio, pongo · <b>él / ella</b> lava, saca, dobla, limpia, pone.</div>
+<div class="box"><h2>Tu progreso hoy</h2>Diagnóstico ${z.pre??'—'}% → prueba final <b>${z.post??'—'}%</b><table><tr><th>Tema</th><th>Inicio</th><th>Práctica</th><th>Final</th></tr>${rows}</table></div>
+<div class="box"><h2>Para practicar</h2><ul>${fix.map(f=>`<li class="ok"><b>${esc(f)}</b></li>`).join('')||'<li>Nada marcado como error.</li>'}</ul></div>
+<details class="box"><summary>Informe para la profesora</summary><pre style="white-space:pre-wrap;font-size:12px">${esc(buildReport())}</pre></details></body></html>`;
+  download(`resumen-u6-clase2-${n.toLowerCase().replace(/\s+/g,'-')}.html`,html,'text/html;charset=utf-8');toast('Resumen descargado');};
+function openDash(){renderDash();$('#dash').classList.add('on');}
+$('#dataBtn').onclick=openDash;$('#dClose').onclick=()=>$('#dash').classList.remove('on');
+
+/* ================= reloj y teclado ================= */
+let secs=0,tick=null;const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function startClock(){if(tick)return;tick=setInterval(()=>{secs++;$('#clock').textContent=fmt(secs);},1000);$('#clockBtn').textContent='Pausa';}
+$('#clockBtn').onclick=()=>{if(tick){clearInterval(tick);tick=null;$('#clockBtn').textContent='Seguir';}else startClock();};startClock();
+$('#homeBtn').onclick=home;
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if($('#rate').classList.contains('on'))return $('#rate').classList.remove('on');if($('#dash').classList.contains('on'))return $('#dash').classList.remove('on');if(curAct)return home();}
+  if(isTyping()||$('#dash').classList.contains('on')||$('#rate').classList.contains('on'))return;
+  if(KEY)KEY(e.key.toLowerCase(),e);
+});
+renderMenu();updLive();
+</script></body></html>
